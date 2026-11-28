@@ -8,10 +8,11 @@ if [ -z "${PAPERCLIP_PUBLIC_URL:-}" ]; then
   export PAPERCLIP_PUBLIC_URL="$RENDER_EXTERNAL_URL"
 fi
 
-export PAPERCLIP_HOME="${PAPERCLIP_HOME:-/var/data/paperclip}"
+# Render Free has no persistent disk; this location is writable but ephemeral.
+export PAPERCLIP_HOME="${PAPERCLIP_HOME:-/tmp/paperclip-data}"
 mkdir -p "$PAPERCLIP_HOME"
 
-# `onboard --yes --run` initializes a fresh persistent instance without a TTY
+# `onboard --yes --run` initializes a fresh instance without a TTY
 # and starts the already-configured instance on later boots. Render's PORT is
 # honored by Paperclip's server; `lan` binds it on all container interfaces.
 exec ./node_modules/.bin/paperclipai onboard \

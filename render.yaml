@@ -3,25 +3,21 @@ services:
     name: paperclip-android
     runtime: node
     region: singapore
-    plan: standard
+    plan: free
     rootDir: render
     buildCommand: npm ci --omit=dev
     startCommand: sh ./start.sh
     healthCheckPath: /api/health
     autoDeploy: true
-    disk:
-      name: paperclip-data
-      mountPath: /var/data
-      sizeGB: 10
     envVars:
       - key: NODE_ENV
         value: production
       - key: HOST
         value: 0.0.0.0
       - key: PAPERCLIP_HOME
-        value: /var/data/paperclip
+        value: /tmp/paperclip-data
       - key: HOME
-        value: /var/data/paperclip
+        value: /tmp/paperclip-data
       - key: PAPERCLIP_DEPLOYMENT_MODE
         value: authenticated
       - key: PAPERCLIP_DEPLOYMENT_EXPOSURE

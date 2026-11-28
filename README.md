@@ -349,7 +349,7 @@ This repository contains the upstream Paperclip source directly at its root, pin
 
 Paperclip's responsive UI includes an Android-ready PWA manifest, service worker, and icons. After deploying Paperclip at a stable HTTPS URL, open it in Android Chrome, sign in, and choose **⋮ → Install app** or **Add to Home screen**. GitHub Pages alone cannot run Paperclip's API or persistent database.
 
-A Render Blueprint is included at [`render.yaml`](render.yaml). It is **prepared but not deployed**; importing it creates a paid Standard service and persistent disk. Follow [`render/README.md`](render/README.md) to review the deployment and Android install steps before creating the service.
+A Render Blueprint is included at [`render.yaml`](render.yaml). It targets Render's **Free** plan with temporary storage: a restart or redeploy can erase the Paperclip database and files, and the service may sleep when idle. It is a demo configuration, not durable hosting. The Blueprint is **prepared but not deployed**; review [`render/README.md`](render/README.md) before importing it. For persistent data, use a paid plan with a disk.
 
 ## Quickstart
 
