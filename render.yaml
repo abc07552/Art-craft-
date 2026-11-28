@@ -1,0 +1,36 @@
+services:
+  - type: web
+    name: paperclip-android
+    runtime: node
+    region: singapore
+    plan: standard
+    rootDir: render
+    buildCommand: npm ci --omit=dev
+    startCommand: sh ./start.sh
+    healthCheckPath: /api/health
+    autoDeploy: true
+    disk:
+      name: paperclip-data
+      mountPath: /var/data
+      sizeGB: 10
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: HOST
+        value: 0.0.0.0
+      - key: PAPERCLIP_HOME
+        value: /var/data/paperclip
+      - key: HOME
+        value: /var/data/paperclip
+      - key: PAPERCLIP_DEPLOYMENT_MODE
+        value: authenticated
+      - key: PAPERCLIP_DEPLOYMENT_EXPOSURE
+        value: private
+      - key: PAPERCLIP_AUTH_DISABLE_SIGN_UP
+        value: "true"
+      - key: PAPERCLIP_NO_BROWSER
+        value: "true"
+      - key: BETTER_AUTH_SECRET
+        generateValue: true
+      - key: PAPERCLIP_TOOL_ACTION_SIGNING_SECRET
+        generateValue: true
